@@ -1,4 +1,5 @@
-function Favorite() {
+import "../css/Favorites.css";
+function Favorites() {
 	return (
 		<>
 			<div className="favorites-empty">
@@ -9,4 +10,4 @@ function Favorite() {
 	);
 }
 
-export default Favorite;
+export default Favorites;

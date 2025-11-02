@@ -1,3 +1,4 @@
+import "../css/MovieCard.css";
 function MovieCard({ movie }) {
 	function onFavClick() {
 		alert("clicked!");
@@ -7,10 +8,10 @@ function MovieCard({ movie }) {
 		<>
 			<div className="movie-card"></div>
 			<div className="movie-postet">
-				{/* <img src={movie.url} alt={movie.title} /> */}
+				<img src={movie.url} alt={movie.title} />
 				<div className="moive-overlay">
 					<button className="favorite-btn" onClick={onFavClick}>
-						heart
+						❤︎‬
 					</button>
 				</div>
 			</div>
