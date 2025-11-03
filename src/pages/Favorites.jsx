@@ -1,5 +1,9 @@
+import { useMovieContext } from "../contexts/MovieContext";
 import "../css/Favorites.css";
 function Favorites() {
+	const { favorites } = useMovieContext();
+	console.log(favorites);
+
 	return (
 		<>
 			<div className="favorites-empty">
