@@ -6,33 +6,24 @@ export const useMovieContext = () => useContext(MovieContext);
 export const MovieProvider = ({ children }) => {
 	const [favorites, setFavorites] = useState([]);
 
-	useEffect(() => {
-		const savedFavorites = localStorage.getItem("favorites");
-		if (savedFavorites) {
-			setFavorites(JSON.parse(savedFavorites));
-		}
-	}, []);
-
-	useEffect(() => {
-		localStorage.setItem("favorites", JSON.stringify(favorites));
-	}, [favorites]);
-
 	const addToFavorites = (movie) => {
 		setFavorites((prev) => {
 			if (prev.find((m) => m.id === movie.id)) return prev;
-			return [...prev, movie];
+			const updated = [...prev, movie];
+			localStorage.setItem("favorites", JSON.stringify(updated));
+			return updated;
 		});
 	};
+
 	const removeFromFavorites = (movie) => {
-		setFavorites((prev) =>
-			prev.filter((item) => {
-				return item.id !== movie.id;
-			})
-		);
+		setFavorites((prev) => {
+			const updated = prev.filter((item) => item.id !== movie.id);
+			localStorage.setItem("favorites", JSON.stringify(updated));
+			return updated;
+		});
 	};
-	const isFavorite = (movieId) => {
-		return favorites.some((m) => m.id === movieId);
-	};
+
+	const isFavorite = (movieId) => favorites.some((m) => m.id === movieId);
 
 	const value = {
 		favorites,
@@ -40,6 +31,7 @@ export const MovieProvider = ({ children }) => {
 		removeFromFavorites,
 		isFavorite,
 	};
+
 	return (
 		<MovieContext.Provider value={value}>{children}</MovieContext.Provider>
 	);
